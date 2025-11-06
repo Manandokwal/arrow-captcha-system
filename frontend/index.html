@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrow CAPTCHA - Interactive Human Verification</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="captcha-container">
+        <div class="captcha-header">
+            <h1>🔒 Verify You're Human</h1>
+            <p class="captcha-instructions" id="instructions">Loading challenge...</p>
+        </div>
+        
+        <div class="captcha-challenge">
+            <div class="arrow-container">
+                <svg class="arrow" id="arrow" viewBox="0 0 100 100">
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                            <polygon points="0 0, 10 5, 0 10" fill="#2196F3" />
+                        </marker>
+                    </defs>
+                    <line x1="50" y1="90" x2="50" y2="10" stroke="#2196F3" stroke-width="6" stroke-linecap="round" marker-end="url(#arrowhead)" />
+                </svg>
+                <div class="angle-display" id="angleDisplay">0°</div>
+            </div>
+            
+            <div class="difficulty-selector">
+                <label>Difficulty:</label>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+                    <button class="difficulty-btn active" data-difficulty="medium">Medium</button>
+                    <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="control-btn rotate-left" id="rotateLeft" aria-label="Rotate left 15 degrees">⬅ -15°</button>
+            <button class="control-btn verify-btn" id="verifyBtn">Verify</button>
+            <button class="control-btn rotate-right" id="rotateRight" aria-label="Rotate right 15 degrees">+15° ➡</button>
+        </div>
+        
+        <div class="info-panel">
+            <div class="attempt-info">
+                <span id="attemptCounter">Attempts: 0/5</span>
+                <span id="timerDisplay">Time: 60s</span>
+            </div>
+            <div class="status-display" id="statusDisplay"></div>
+        </div>
+        
+        <button class="new-challenge-btn" id="newChallengeBtn">New Challenge</button>
+    </div>
+    
+    <div class="keyboard-hints">
+        <p><kbd>←</kbd> <kbd>→</kbd> Rotate Arrow | <kbd>Enter</kbd> Verify | <kbd>N</kbd> New Challenge</p>
+    </div>
+    
+    <script src="js/api.js"></script>
+    <script src="js/arrow.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
